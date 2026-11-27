@@ -20,11 +20,11 @@ const ProfileForm = () => {
     })
 
     useEffect(()=>{
-        if(profile){
-            setName(profile.name||"")
-            setEmail(profile.email||"")
-        }
-    })
+            if(profile){
+                setName(profile.name||"")
+                setEmail(profile.email||"")
+            }
+        },[profile])
 
     const updateMutation=useMutation({
         mutationFn:async (data:{name:string,email:string})=>{

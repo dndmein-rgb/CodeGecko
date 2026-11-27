@@ -51,18 +51,18 @@ export default function SubscriptionPage() {
     refetchOnWindowFocus: true,
   });
 
-  useEffect(()=>{
-    if(success==="true"){
-        const sync=async()=>{
-            try{
-                await syncSubscriptionStatus()
-                refetch
-            }catch(error){
-                console.error("Filed to sync subscription on success return",error)
-            }
+  useEffect(() => {
+    if (success === "true") {
+      (async () => {
+        try {
+          await syncSubscriptionStatus();
+          refetch();
+        } catch (err) {
+          console.error("Failed to sync subscription on success return", err);
         }
+      })();
     }
-  },[success,refetch])
+  }, [success, refetch]);
 
   if (isLoading) {
     return (

@@ -54,11 +54,11 @@ export const AppSidebar = () => {
     },
   ];
   const isActive = (url: string) => {
-    return pathname === url || pathname.startsWith(url + "/dasshboard");
-  };
+      return pathname === url || pathname.startsWith(url + "/");
+    };
   if (!session) return null;
   const user = session.user;
-  const userName = user.name || "GUEST";
+  const userName:string = user.name || "GUEST";
   const userEmail = user.email || "";
   const userInitials = userName
     .split(" ")
